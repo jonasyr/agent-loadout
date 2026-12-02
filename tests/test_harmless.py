@@ -235,3 +235,20 @@ def test_an_unmatched_doc_glob_is_not_harmless(tmp_path):
     assert not bash("rg needle *.md", cwd=str(tmp_path))  # nullglob would turn it into a search of everything
     (tmp_path / "notes.md").write_text("n\n")
     assert bash("rg needle *.md", cwd=str(tmp_path))
+
+
+@pytest.mark.parametrize("cmd", ["rg -n foo paper/sections/a.tex", "grep x refs.bib", "cat paper/x.tex",
+                                 "rg -g '*.tex' foo .", "grep -rn x --include='*.bib' ."])
+def test_latex_prose_is_harmless(cmd):
+    assert bash(cmd)
+
+
+@pytest.mark.parametrize("cmd", ["rg foo latex/iupaper.cls", "cat latex/x.sty", "rg -t tex foo ."])
+def test_latex_code_goes_to_serena(cmd):
+    assert not bash(cmd)
+
+
+def test_read_tool_of_a_tex_file_is_harmless():
+    assert harmless.skips_remind({"tool_name": "Read", "tool_input": {"file_path": "/r/paper/a.tex"}, "cwd": "/r"})
+    assert not harmless.skips_remind({"tool_name": "Read", "tool_input": {"file_path": "/r/iupaper.cls"},
+                                      "cwd": "/r"})

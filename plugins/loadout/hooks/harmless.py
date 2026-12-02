@@ -19,7 +19,7 @@ import re
 import shlex
 
 NON_CODE = (".log", ".md", ".markdown", ".rst", ".txt", ".json", ".jsonl", ".toml", ".yaml", ".yml", ".csv",
-            ".lock", ".ini", ".cfg", ".env", ".html", ".xml")
+            ".lock", ".ini", ".cfg", ".env", ".html", ".xml", ".tex", ".bib")
 CONFIG_NAMES = frozenset({".gitignore", ".gitattributes", ".editorconfig", ".npmrc", ".dockerignore", ".prettierrc",
                           ".eslintignore", "Makefile", "Dockerfile", "LICENSE", "CODEOWNERS", "README"})
 GREP_CMDS = frozenset({"grep", "rg", "ag", "ack", "fgrep", "egrep", "ugrep", "ug"})
