@@ -14,7 +14,7 @@ COMMON = frozenset("""error errors todo fixme warning warn debug info test tests
 return print main self this name path file data value values config http https version license readme string
 true false def class function type""".split())
 NON_CODE = (".log", ".md", ".markdown", ".rst", ".txt", ".json", ".jsonl", ".toml", ".yaml", ".yml", ".csv",
-            ".lock", ".ini", ".cfg", ".env", ".html", ".xml")
+            ".lock", ".ini", ".cfg", ".env", ".html", ".xml", ".tex", ".bib")
 CODE_EXT = (".py", ".ts", ".tsx", ".js", ".jsx", ".rs", ".go", ".kt", ".java", ".cs", ".rb", ".php", ".c", ".cc",
             ".cpp", ".h", ".hpp", ".swift", ".scala", ".ex", ".lua", ".sh")
 SEARCH_CMDS = ("rg", "grep", "egrep")
