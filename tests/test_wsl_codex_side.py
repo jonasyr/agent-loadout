@@ -21,10 +21,11 @@ def _mount(home):
 
 
 def _sessions(home, age_days=1):
-    f = home / ".codex" / "sessions" / "2026" / "10" / "15" / "rollout.jsonl"
+    # Codex files sessions under the date they were written; a fixed date ages out of the recent window
+    t = time.time() - age_days * 86400
+    f = home / ".codex" / "sessions" / time.strftime("%Y/%m/%d", time.localtime(t)) / "rollout.jsonl"
     f.parent.mkdir(parents=True)
     f.write_text("{}")
-    t = time.time() - age_days * 86400
     os.utime(f, (t, t))
 
 
@@ -224,7 +225,8 @@ def test_a_name_cmd_exe_garbles_falls_back_to_the_user_name(tmp_path, fake_home,
 
 def test_recent_sessions_are_found_newest_first(tmp_path):
     root = tmp_path / "sessions"
-    for day in ("2025/01/01", "2026/10/15"):
+    today = time.strftime("%Y/%m/%d")
+    for day in ("2025/01/01", today):
         f = root / day / "rollout.jsonl"
         f.parent.mkdir(parents=True)
         f.write_text("{}")
@@ -235,13 +237,13 @@ def test_recent_sessions_are_found_newest_first(tmp_path):
 
     def spy(self, *a, **k):
         if self.suffix == ".jsonl":
-            seen.append(self.parent.name)
+            seen.append(self.parent.relative_to(root).as_posix())
         return real_stat(self, *a, **k)
     import pytest as _pytest
     with _pytest.MonkeyPatch.context() as mp:
         mp.setattr(type(root), "stat", spy)
         assert wsl._recent(root)
-    assert "01" not in seen and "15" in seen
+    assert "2025/01/01" not in seen and today in seen
 
 
 def _extension(home):
