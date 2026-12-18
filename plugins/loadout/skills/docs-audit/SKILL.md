@@ -1,7 +1,6 @@
 ---
 name: docs-audit
-description: Full, expensive audit of all docs and memories in a repo — verifies every claim against the current code, asks about anything unclear, and rewrites everything into the loadout docs structure (docs/ as single source of truth). Resumable. Use when docs or memories may be stale, wrong or duplicated.
-disable-model-invocation: true
+description: Full, expensive audit of all docs and memories in a repo — verifies every claim against the current code, asks about anything unclear, and rewrites everything into the loadout docs structure (docs/ as single source of truth). Resumable. Run it only when the user asks for a docs audit, in words or by name; never on your own initiative, even when docs look stale (suggest it instead).
 ---
 
 # Docs audit

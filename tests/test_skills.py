@@ -22,11 +22,16 @@ def test_skills_have_frontmatter_and_short_descriptions():
         assert set(extra) <= {"disable-model-invocation"}, name
 
 
-def test_heavy_skills_are_user_invoked_only():
-    for name in ("onboard", "docs-audit"):
-        assert _frontmatter(name)[2].get("disable-model-invocation") == "true", name
-    for name in ("docs-sync", "configure", "execution-advisor", "usage", "release"):
+def test_only_onboard_is_user_invoked_only():
+    assert _frontmatter("onboard")[2].get("disable-model-invocation") == "true"
+    for name in ("docs-audit", "docs-sync", "configure", "execution-advisor", "usage", "release"):
         assert "disable-model-invocation" not in _frontmatter(name)[2], name
+
+
+def test_docs_audit_runs_only_when_the_user_asks():
+    _, description, _, _ = _frontmatter("docs-audit")  # ADR 0047: the agent may start it, but only on request
+    assert "only when the user asks" in description
+    assert "never on your own initiative" in description
 
 
 def test_usage_skill_reads_the_json_and_never_the_transcripts():
