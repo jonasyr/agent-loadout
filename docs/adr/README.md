@@ -72,3 +72,4 @@ Template:
 | [0044](0044-codex-reviewer-as-opt-in-plugin.md) | codex-reviewer as an opt-in plugin | Accepted |
 | [0045](0045-a-tuned-serena-is-kept.md) | A Serena with settings of its own is kept on `--yes` | Accepted |
 | [0046](0046-release-channels.md) | Release channels: stable follows tested releases, dev follows main | Accepted |
+| [0047](0047-agent-starts-docs-audit-when-asked.md) | The agent starts docs-audit when the user asks for it | Accepted |

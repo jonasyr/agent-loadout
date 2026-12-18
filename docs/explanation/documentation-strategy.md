@@ -128,7 +128,7 @@ Each skill's full steps are in its `SKILL.md` ([onboard](../../plugins/loadout/s
 
 All three read the rules and the sections of this page they need (the four kinds of docs, ADRs) from your clone of the kit (`loadout kit-path`), so they write pages and ADRs in this format in every agent.
 
-The audit is deliberately thorough and expensive; it runs only when you invoke it. docs-sync is the cheap habit that makes audits rare.
+The audit is deliberately thorough and expensive; it runs only when you ask for it. You can type `/loadout:docs-audit` or just say "run a docs audit", and the agent starts it; it never starts one on its own, even when docs look stale, but suggests it instead ([ADR 0047](../adr/0047-agent-starts-docs-audit-when-asked.md)). onboard runs only when you type its command. docs-sync is the cheap habit that makes audits rare.
 
 ### Before and after: a typical repo
 
