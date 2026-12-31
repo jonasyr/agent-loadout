@@ -67,3 +67,15 @@ def test_update_plan_names_claude_only_plugin(fake_home, fake_runner, monkeypatc
     groups = items[0][-1]
     assert (f"plugin {PID}: Claude Code only, not added to Codex", []) in groups
     assert not any("codex-reviewer" in " ".join(c) for _, cmds in groups for c in cmds)
+
+
+def test_openai_codex_plugin_is_an_opt_in_claude_only_addon():
+    pid = "codex@openai-codex"
+    entry = catalog.by_id("addon-codex-plugin")
+    assert entry["offer"]["plugin"] == pid and pid in catalog.claude_only_plugins()
+    kit = json.loads((paths.kit_root() / "settings.base.json").read_text(encoding="utf-8"))
+    assert pid not in kit["enabledPlugins"]
+    assert kit["extraKnownMarketplaces"]["openai-codex"]["source"]["repo"] == "openai/codex-plugin-cc"
+    routes, missing = codex.plugin_routes({"enabledPlugins": {pid: True},
+                                           "extraKnownMarketplaces": kit["extraKnownMarketplaces"]})
+    assert routes == {} and missing == []

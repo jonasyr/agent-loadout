@@ -1260,6 +1260,22 @@
       }
     },
     {
+      "id": "addon-codex-plugin",
+      "kind": "plugin",
+      "status": "alternative",
+      "category": "workflow",
+      "target": "claude",
+      "match": {
+        "names": [
+          "codex@openai-codex"
+        ]
+      },
+      "reason": "OpenAI's plugin to run Codex from Claude Code: /codex:review, /codex:adversarial-review and /codex:rescue to delegate a task. Needs the Codex CLI, logged in, and uses your Codex quota; runs session and stop hooks. Claude Code only.",
+      "offer": {
+        "plugin": "codex@openai-codex"
+      }
+    },
+    {
       "id": "addon-dbhub-global",
       "kind": "mcp",
       "status": "alternative",
