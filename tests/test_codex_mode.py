@@ -36,7 +36,7 @@ def test_neither_is_no_mode(fake_home, fake_runner):
 def test_plugin_commands_run_with_the_extensions_codex(codex_ext, fake_runner):
     codex.installed_plugins()
     codex.marketplaces()
-    assert [str(codex_ext), "plugin", "list", "--json"] in fake_runner.calls
+    assert [str(codex_ext), "plugin", "list", "--json", "--disable", "remote_plugin"] in fake_runner.calls
     assert [str(codex_ext), "plugin", "marketplace", "list", "--json"] in fake_runner.calls
     assert not any(c[0] == "codex" for c in fake_runner.calls)
 

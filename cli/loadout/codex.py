@@ -94,9 +94,20 @@ def _state() -> tuple[str | None, str | None, object]:
     return None, problem if cli else (why or NOT_FOUND), None
 
 
+def _plugin_list() -> runner.Result:
+    """`codex plugin list --json` without OpenAI's online catalog: with it, Codex loads thousands of entries first,
+    which can take minutes. That hides only plugins from openai-curated-remote, which loadout never installs. A codex
+    that does not know the flag or the feature lists as before."""
+    cmd = [program(), "plugin", "list", "--json"]
+    res = runner.run([*cmd, "--disable", "remote_plugin"], timeout=120)
+    if not res.ok and ("Unknown feature flag" in res.stderr or "'--disable'" in res.stderr):
+        res = runner.run(cmd, timeout=120)
+    return res
+
+
 def no_plugin_command() -> bool:
     """True when the codex loadout runs has no `codex plugin` (an older bundled one in VS Code's Codex extension)."""
-    res = runner.run([program(), "plugin", "list", "--json"], timeout=120)
+    res = _plugin_list()
     return not res.ok and _NO_PLUGIN_COMMAND in res.stderr
 
 
@@ -1358,7 +1369,7 @@ def plugin_routes(settings: dict) -> tuple[dict[str, list[str]], list[str]]:
 
 def plugin_versions() -> dict[str, str]:
     """{plugin id: version} of the installed Codex plugins; {} when the list fails."""
-    res = runner.run([program(), "plugin", "list", "--json"], timeout=120)
+    res = _plugin_list()
     data = _json(res.stdout) if res.ok else None
     return {p["pluginId"]: str(p.get("version", "")) for p in get_list(data if isinstance(data, dict) else {}, "installed")
             if isinstance(p, dict) and isinstance(p.get("pluginId"), str)}
@@ -1373,7 +1384,7 @@ class Installed(set):
 
 
 def installed_plugins() -> Installed | None:
-    res = runner.run([program(), "plugin", "list", "--json"], timeout=120)
+    res = _plugin_list()
     data = _json(res.stdout) if res.ok else None
     if not isinstance(data, dict):
         return None
@@ -2425,8 +2436,11 @@ def checks() -> list:
         from .settings_merge import desired_settings
         own = get_dict(get_dict(get_dict(desired_settings(), "extraKnownMarketplaces"), "agent-loadout"),
                        "source").get("repo")
-        results.append(CheckResult("Codex plugin", ok, "" if ok else "loadout plugin not installed in Codex",
-                                   MISSING_FIX if own in lacks[0] else "loadout bootstrap",
+        unknown = installed is None  # a failed listing says nothing about the plugin
+        detail = "could not list Codex's plugins" if unknown else "loadout plugin not installed in Codex"
+        fix = ("run codex plugin list to see why, then loadout check again" if unknown
+               else MISSING_FIX if own in lacks[0] else "loadout bootstrap")
+        results.append(CheckResult("Codex plugin", ok, "" if ok else detail, fix,
                                    plugins_missing=installed is not None and not ok))  # a failed listing is no choice
     if lacks[0] or lacks[1]:
         results.append(CheckResult("Codex plugins missing", False, _missing_text(lacks), MISSING_FIX, "warn",
