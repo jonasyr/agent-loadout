@@ -28,6 +28,13 @@
         "repo": "anthropics/life-sciences"
       },
       "autoUpdate": true
+    },
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      },
+      "autoUpdate": true
     }
   },
   "enabledPlugins": {
